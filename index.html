@@ -757,4 +757,45 @@ function vcms(){const C=CMS||{},g=$$(".gal")[0];if(g)g.closest(".sec").id="unive
   else if(y=="h"){$$(":scope>.hb",e).forEach(x=>x.remove());m.className="hb pk";e.prepend(m);e.classList.add("hp");raf(()=>m.classList.add("ok"))}
   else{$$(":scope>img",e).forEach(x=>x.remove());m.style.opacity=0;e.prepend(m);raf(()=>m.style.opacity=1)}})}
 const _v3=vphotos;vphotos=function(){_v3();try{vcms()}catch(e){console.error(e)}}})();</script>
+<style id="vfit">
+/* Veloria : netteté et cadrage des photos */
+.vbd{position:absolute;inset:-6%;background:center/cover no-repeat;filter:blur(26px) saturate(1.05);pointer-events:none}
+.t img,.vl-z img,.hero .hb{image-rendering:auto;backface-visibility:hidden}
+.vl-z{inset:-1.5%;transform:translate3d(calc(var(--mx,0)*var(--k,1)*-6px),calc(var(--my,0)*var(--k,1)*-4px),0)}
+@keyframes vlk{to{transform:scale(1.03)}}
+@keyframes kb{to{transform:scale(1.04)}}
+.cmp .a,.cmp .b{justify-items:start;padding:0 7%}.cmp .b{justify-items:end}
+header[tabindex]:focus,header[tabindex]:focus-visible{outline:0!important;box-shadow:none}
+.cmp .vfit{isolation:isolate}
+.cmp .vfit:before,.cmp .vfit:after{content:"";position:absolute;pointer-events:none}
+.cmp .vfit:before{inset:-6%;background:var(--vbd) center/cover;filter:blur(26px) saturate(1.05);z-index:-2}
+.cmp .vfit:after{inset:0;background:var(--vbd) center/var(--vw) var(--vh) no-repeat;z-index:-1}
+</style>
+<script id="vfitj">/* Veloria : cadrage intelligent des photos (centre visuel, zoom limité, fond flouté si le recadrage est trop fort) */
+(()=>{try{
+const D=document,dpr=Math.min(window.devicePixelRatio||1,3),MX=1.25,$=(s,e=D)=>e.querySelector(s),$$=(s,e=D)=>[...e.querySelectorAll(s)],F=new Map();
+let tm;const sched=()=>{clearTimeout(tm);tm=setTimeout(all,120)};
+const foc=(src,cb)=>{if(F.has(src)){const v=F.get(src);if(v)cb(v);return}F.set(src,null);const p=new Image();p.crossOrigin="anonymous";
+p.onload=()=>{let r={x:.5,y:.5};try{const S=32,c=D.createElement("canvas");c.width=c.height=S;const x=c.getContext("2d");x.drawImage(p,0,0,S,S);const d=x.getImageData(0,0,S,S).data,L=(i,j)=>{const k=(j*S+i)*4;return d[k]*.3+d[k+1]*.59+d[k+2]*.11};let sx=0,sy=0,sw=0;
+for(let j=1;j<S-1;j++)for(let i=1;i<S-1;i++){const g=Math.abs(L(i+1,j)-L(i-1,j))+Math.abs(L(i,j+1)-L(i,j-1));sx+=i*g;sy+=j*g;sw+=g}
+if(sw>0)r={x:Math.min(.8,Math.max(.2,sx/sw/S)),y:Math.min(.8,Math.max(.2,sy/sw/S))}}catch(e){}F.set(src,r);sched()};
+p.onerror=()=>F.set(src,{x:.5,y:.5});p.src=src};
+const fit=(nw,nh,w,h)=>{const cs=Math.max(w/nw,h/nh),ar=nw/nh,ab=w/h,crop=1-Math.min(ab/ar,ar/ab);return{crop,box:cs*dpr>MX||crop>.6,s:Math.min(w/nw,h/nh,MX/dpr)}};
+const img=(im,box,w,h,only)=>{const nw=im.naturalWidth,nh=im.naturalHeight;if(!nw||!nh||!(w>=8&&h>=8))return;const src=im.currentSrc||im.src,f=fit(nw,nh,w,h);let bd=$(":scope>.vbd",box);
+if(f.box&&!only){if(!bd){bd=D.createElement("i");bd.className="vbd";box.insertBefore(bd,box.firstChild)}bd.style.backgroundImage='url("'+src+'")';
+Object.assign(im.style,{objectFit:"contain",inset:"0",margin:"auto",width:Math.round(nw*f.s)+"px",height:Math.round(nh*f.s)+"px"})}
+else{if(bd)bd.remove();Object.assign(im.style,{objectFit:"cover",margin:"0",width:"100%",height:"100%"});
+if(f.crop>.06)foc(src,v=>{im.style.objectPosition=(v.x*100).toFixed(0)+"% "+(v.y*100).toFixed(0)+"%"})}};
+const cmp=()=>$$(".cmp .a,.cmp .b").forEach(e=>{let u=e.dataset.u;if(!u){const m=/url\(["']?(.+?)["']?\)/.exec(getComputedStyle(e).backgroundImage||"");if(!m)return;u=e.dataset.u=m[1]}
+const t=new Image();t.onload=()=>{const f=fit(t.naturalWidth,t.naturalHeight,e.clientWidth,e.clientHeight),S=(k,v)=>e.style.setProperty(k,v,"important");
+if(f.box){e.style.setProperty("--vbd",'url("'+u+'")');e.style.setProperty("--vw",Math.round(t.naturalWidth*f.s)+"px");e.style.setProperty("--vh",Math.round(t.naturalHeight*f.s)+"px");e.classList.add("vfit");S("background-image","none")}
+else{e.classList.remove("vfit");S("background-image",'url("'+u+'")');S("background-size","cover");S("background-position","center")}};t.src=u});
+const tiles=()=>{const st=$(".vl-st");if(!st||!D.documentElement.classList.contains("vl-on"))return;const r=st.getBoundingClientRect();
+$$(".vl-p:not(.h)").forEach(p=>{const z=$(".vl-z",p),im=z&&$$("img",z).pop();if(!im)return;img(im,z,(parseFloat(p.style.width)/100*r.width-12)*1.03,(parseFloat(p.style.height)/100*r.height-12)*1.03)})};
+function all(){try{$$(".t img").forEach(im=>{const b=im.parentElement;if(im.complete)img(im,b,b.clientWidth,b.clientHeight)});
+const hb=$(".hero .hb");if(hb&&hb.complete)img(hb,hb.parentElement,hb.parentElement.clientWidth,hb.parentElement.clientHeight,1);cmp();tiles()}catch(e){}}
+addEventListener("resize",sched);D.addEventListener("load",e=>{if(e.target&&e.target.tagName=="IMG")sched()},true);
+[600,2000,5000].forEach(t=>setTimeout(all,t));setInterval(tiles,700);
+try{const p=window.vphotos;if(typeof p=="function")window.vphotos=function(){const r=p.apply(this,arguments);sched();return r}}catch(e){}
+sched()}catch(e){console.error(e)}})();</script>
 </body></html>
