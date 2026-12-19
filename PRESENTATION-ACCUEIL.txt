@@ -1,0 +1,24 @@
+PRÉSENTATION IMMERSIVE D'ACCUEIL — mode d'emploi
+
+Ajoutée en v6 (index.html : <style id="vlx">, <div id="vl"> et <script id="vlj">), conservée telle quelle en v7.
+En v7, l'ancien écran d'ouverture avec le logo est retiré ; la présentation est désormais la seule entrée en matière du site.
+
+Fonctionnement
+- Arrivée sur le site (sans lien interne) : la présentation s'affiche, 8 étapes. La flèche en bas à droite passe à l'étape suivante ;
+  à la dernière étape elle ouvre la boutique. Molette, glissement du doigt et touches fléchées fonctionnent aussi.
+- « La boutique » (bouton du bas, logo) : accès direct au catalogue sans parcourir la présentation.
+- Recherche, panier et « Sur mesure » restent utilisables pendant la présentation.
+- La présentation ne se rejoue pas pendant la même session. Pour la revoir : lien « Revoir la présentation » en bas de page, ou adresse #presentation.
+- Liens directs (#nouv, #coll, retour de connexion Supabase…), robots et moteurs de recherche : la boutique s'affiche directement.
+- Mouvement réduit demandé par l'appareil : les scènes changent sans animation.
+
+Contenu
+- Photos : médiathèque de l'admin (photos produits, tag « Éditorial », photo d'accueil), sinon fichiers de img/ (voir img/LISEZMOI.txt), sinon « Photographie à venir ».
+- Textes : champs d'accueil de l'admin quand ils sont renseignés (craft_1/2/3, custom_title, intro), sinon textes par défaut modifiables en tête de <script id="vlj">.
+
+Autour de la présentation, en v7
+- Fenêtre des cookies : elle s'affiche au-dessus de la présentation. Tant qu'elle est ouverte, clavier, molette et glissement n'avancent pas la présentation ; une fois le choix fait, tout fonctionne comme avant.
+- Le lien « Politique de cookies » de cette fenêtre quitte la présentation et ouvre la page.
+- Une adresse directe vers une page du site (#/maison, #/faq, #/cgv…) n'affiche pas la présentation : la page s'ouvre directement.
+- Bouton « Découvrir la Maison » du bandeau citation : ouvre la page La Maison (#/maison).
+- « Revoir la présentation » reste en bas de page ; depuis une page du site, il rejoue la présentation puis ramène sur l'accueil.
