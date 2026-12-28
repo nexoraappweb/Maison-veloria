@@ -1,0 +1,8 @@
+main>section{position:relative!important;top:0!important}header{transition:translate .35s}.ln{display:block;margin:16px auto;background:none;text-decoration:underline;text-underline-offset:5px;padding:0}
+.pinw{height:240vh}.pin2{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center}.pin2>p,#lecteur>p{display:none}#lecteur .duo.gl{width:min(86vw,46svh)!important;margin-top:8px!important}
+.plat{flex-wrap:nowrap}.plat span{width:48px;height:48px;padding:0;display:grid;place-items:center;font-weight:700;border:1px solid #fff2}
+.card2,.jl span{display:flex;gap:12px;align-items:center}.card2{background:#ffffff14;border-radius:99px;padding:10px;margin-top:30px}.card2 button{width:54px;height:54px;border-radius:50%;padding:0;background:#f1ebdd;color:#141211}.jl span::before{content:"∞";font-size:1.3em}
+.os{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:340px;margin:18px auto;text-align:left}#hero h1,#faq h2{text-align:left}
+.prix{text-align:left}.prix .huge{text-align:center}.prix button.blob{background:radial-gradient(circle at -32px 50%,#0000 39px,#141211 40px);color:#f1ebdd}.prix button.blob::before{background:#141211;color:#f1ebdd}.prix dd{overflow:hidden}
+.piano{height:260px}.piano button{background:linear-gradient(90deg,#d6cfc0,#f6f1e5 20%,#f1ebdd);box-shadow:inset 0 -14px 0 #cbc4b5}.piano i{background:linear-gradient(90deg,#000,#2d2a33 50%,#000);box-shadow:0 5px 6px #0008}.piano button.lit{background:var(--acc)}
+.sw{display:flex;gap:10px}.sw i{width:28px;height:28px;border-radius:50%;background:hsl(var(--c) 70% 70%)}.scr2::after{content:"⌂ Accueil   ⌕ Recherche   ▤ Biblio   ◉ Compte";white-space:pre;text-align:center;font-size:.68em;margin-top:auto;padding-top:10px;border-top:1px solid #fff2}
